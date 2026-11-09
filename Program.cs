@@ -2,21 +2,22 @@
 using System.Collections.Generic;
 
 using BlackCash.models;
-using BlackCash.enums;
 using BlackCash.services;
+using BlackCash.enums;
 
 public class Program
 {
     public static void Main(string[] args)
     {
-        TransactionService ts = new TransactionService();
+        TransactionService ts = new();
+        CategoryService cs = new();
 
-        Category c1 = new Category(1, "Foods", "teste");
+        cs.AddCategory("Alimentação", "Despesas relacionadas a alimentação basica");
 
-        ts.AddTransaction("Teste", 20, DateTime.Now, TransactionType.Income, c1);
-        ts.AddTransaction("Teste", 50, DateTime.Now, TransactionType.Income, c1);
-        ts.AddTransaction("Teste saida", 30, DateTime.Now, TransactionType.Expense, c1);
-        ts.AddTransaction("Teste entrada", 40, DateTime.Now, TransactionType.Income, c1);
+        ts.AddTransaction(TransactionType.In, "Teste", 20, DateTime.Now, cs.GetCategoryById(1)!);
+        ts.AddTransaction(TransactionType.In, "Teste", 50, DateTime.Now, cs.GetCategoryById(1)!);
+        ts.AddTransaction(TransactionType.Out, "Teste saida", 30, DateTime.Now, cs.GetCategoryById(1)!);
+        ts.AddTransaction(TransactionType.In, "Teste entrada", 40, DateTime.Now, cs.GetCategoryById(1)!);
 
         ts.RemoveTransaction(2);
 

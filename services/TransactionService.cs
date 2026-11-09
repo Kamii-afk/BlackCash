@@ -1,8 +1,5 @@
-using System;
-using System.Collections.Generic;
-
-using BlackCash.models;
 using BlackCash.enums;
+using BlackCash.models;
 
 namespace BlackCash.services;
 
@@ -11,11 +8,29 @@ public class TransactionService {
     private int nextId = 1;
     private readonly List<Transaction> transactions = new List<Transaction>();
 
-    public void AddTransaction(string description, decimal amount, DateTime date, TransactionType type, Category category)
+    public void AddTransaction(TransactionType transactionType, string description, decimal amount, DateTime date, Category category)
     {
-        Transaction t = new Transaction(nextId, description, amount, date, type, category);
-        transactions.Add(t);
-        nextId++;
+        switch(transactionType)
+        {
+            case TransactionType.In:
+                {
+                TransactionIn t = new TransactionIn(nextId, description, amount, date, category);
+                transactions.Add(t);
+                nextId++;
+                }
+            break;
+            
+            case TransactionType.Out:
+                {
+                TransactionOut t = new TransactionOut(nextId , description, amount, date, category);
+                transactions.Add(t);
+                nextId++;
+                }
+            break;
+
+            default:
+                throw new ArgumentOutOfRangeException(nameof(transactionType));
+        }
     }
 
     public IReadOnlyList<Transaction> GetAllTransactions()
@@ -44,19 +59,14 @@ public class TransactionService {
         return transactions.Remove(transaction);
     }
 
+    //Refazer balança
     public decimal CalculateBalance()
     {
         decimal balance = 0;
         
         foreach(Transaction t in transactions)
         {
-            if(t.Type == TransactionType.Income)
-            {
-                balance += t.Amount;
-            }else if(t.Type == TransactionType.Expense)
-            {
-                balance -= t.Amount;
-            }
+            balance += t.GetBalanceImpact();
         }
 
         return balance;

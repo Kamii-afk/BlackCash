@@ -12,3 +12,4 @@ C:\Users\shisu\Documents\Codes\BlackCash\obj\Debug\net10.0\refint\BlackCash.dll
 C:\Users\shisu\Documents\Codes\BlackCash\obj\Debug\net10.0\BlackCash.pdb
 C:\Users\shisu\Documents\Codes\BlackCash\obj\Debug\net10.0\BlackCash.genruntimeconfig.cache
 C:\Users\shisu\Documents\Codes\BlackCash\obj\Debug\net10.0\ref\BlackCash.dll
+C:\Users\shisu\Documents\Codes\BlackCash\obj\Debug\net10.0\BlackCash.sourcelink.json
