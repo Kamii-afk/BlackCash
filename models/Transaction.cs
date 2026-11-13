@@ -35,4 +35,17 @@ public abstract class Transaction
     public abstract decimal GetBalanceImpact();
 
     public abstract bool TransactionIsValid(decimal a);
+
+    public void UpdateTransaction(string description, decimal amount, DateTime date, Category category)
+    {
+        if(amount <= 0)
+        {
+            throw new ArgumentException("Valor Inválido");
+        }
+        
+        Description = description;
+        Amount = amount;
+        Date = date;
+        Category = category;
+    }
 }

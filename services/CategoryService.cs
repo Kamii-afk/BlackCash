@@ -6,6 +6,12 @@ public class CategoryService
 {
     private int nextId = 1;
     private readonly List<Category> categories = new List<Category>();
+    private readonly TransactionService ts;
+
+    public CategoryService(TransactionService ts)
+    {
+        this.ts = ts;
+    }
 
     public void AddCategory(string name, string description)
     {
@@ -23,7 +29,7 @@ public class CategoryService
     {
         Category? category = categories.Find(c => c.Id == id);
 
-        if(category == null)
+        if(category == null || ts.HasTransactionsByCategory(id))
         {
             return false;
         }
@@ -70,5 +76,17 @@ public class CategoryService
 
         category.SwitchActive();
         return true;
+    }
+
+    public bool IsCategoryActive(int categoryId)
+    {
+        var cat = categories.Find(c => c.Id == categoryId);
+
+        if(cat == null)
+        {
+            return false;
+        }
+
+        return cat.Active;
     }
 }
