@@ -49,3 +49,11 @@ public abstract class Transaction
         Category = category;
     }
 }
+
+/* public class UpdateTransaction
+{
+    public string? Description {get; set;}
+    public decimal? Amount {get; set;}
+    public DateTime? Date {get; set;}
+    public Category? Category {get; set;}
+} */

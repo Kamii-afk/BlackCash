@@ -1,4 +1,4 @@
-namespace BlackCash.enums;
+namespace BlackCash.Core.enums;
 
 public enum TransactionType
 {

@@ -150,4 +150,23 @@ public class TransactionService : ITransactionService {
 
         return false;
     }
+
+    public bool UpdateTransaction(int id, string description, decimal amount, DateTime date, Category category)
+    {
+        var T = transactions.Find(t => t.Id == id);
+        
+        if(T == null)
+        {
+            throw new ArgumentException("Invalid Transaction");
+        }
+        if(category.Active == false)
+        {
+            throw new ArgumentException("Invalid Category");
+        }
+
+        T.UpdateTransaction(description, amount, date, category);
+        return true;
+    }
+
+
 }

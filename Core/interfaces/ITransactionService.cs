@@ -9,4 +9,5 @@ public interface ITransactionService
     public IReadOnlyList<Transaction> GetAllTransactions();
     public bool RemoveTransaction(int id);
     public bool HasTransactionsByCategory(int categoryId);
+    public bool UpdateTransaction(int id, string description, decimal amount, DateTime date, Category category);
 }

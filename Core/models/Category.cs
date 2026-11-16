@@ -25,4 +25,22 @@ public class Category
     {
         Active = !Active;
     }
+
+    public void UpdateCategory(string name, string description)
+    {
+        if(name == "" || name == null)
+        {
+            throw new ArgumentException("Invalid Category");
+        }
+        Name = name;
+        Description = description;
+    }
+    public void UpdateCategory(string name)
+    {
+        if(name == "" || name == null)
+        {
+            throw new ArgumentException("Invalid Category");
+        }
+        Name = name;
+    }
 }

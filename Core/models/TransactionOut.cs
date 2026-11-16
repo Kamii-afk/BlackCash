@@ -18,12 +18,4 @@ public class TransactionOut : Transaction
     {
         return -Amount;
     }
-
-    public override bool UpdateTransaction(int id, string description, decimal amount, DateTime date, Category category)
-    {
-        if(!TransactionIsValid(amount))
-        {
-            return false;
-        }
-    }
 }

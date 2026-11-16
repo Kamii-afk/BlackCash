@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("BlackCash")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+dc6c395eb75a4e8795ceb5a393c84fdf2ed43337")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f4d10d629bd2e5cf978e8e4a8d0b4554db9e3266")]
 [assembly: System.Reflection.AssemblyProductAttribute("BlackCash")]
 [assembly: System.Reflection.AssemblyTitleAttribute("BlackCash")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
