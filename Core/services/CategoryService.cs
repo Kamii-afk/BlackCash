@@ -1,6 +1,6 @@
-using BlackCash.models;
+using BlackCash.Core.models;
 
-namespace BlackCash.services;
+namespace BlackCash.Core.services;
 
 public class CategoryService
 {

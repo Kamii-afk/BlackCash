@@ -1,6 +1,6 @@
 using System;
 
-namespace BlackCash.models;
+namespace BlackCash.Core.models;
 
 public class TransactionIn : Transaction
 {

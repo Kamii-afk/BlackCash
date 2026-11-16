@@ -1,8 +1,8 @@
-using BlackCash.enums;
-using BlackCash.models;
-using BlackCash.interfaces;
+using BlackCash.Core.enums;
+using BlackCash.Core.models;
+using BlackCash.Core.interfaces;
 
-namespace BlackCash.services;
+namespace BlackCash.Core.services;
 
 public class TransactionService : ITransactionService {
 

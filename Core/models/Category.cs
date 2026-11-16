@@ -1,4 +1,4 @@
-namespace BlackCash.models;
+namespace BlackCash.Core.models;
 
 public class Category
 {
