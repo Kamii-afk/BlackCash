@@ -1,0 +1,6 @@
+@BlackCash.Api_HostAddress = http://localhost:5291
+
+GET {{BlackCash.Api_HostAddress}}/api/wallet/
+Accept: application/json
+
+###
