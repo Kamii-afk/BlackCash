@@ -1,0 +1,21 @@
+:root {
+    --background-color: #080616;
+    --primary-color: #1A1953;
+    --secondary-color: #162E93;
+    --basic-color: #162e93;
+    --text-color: #FFF2F2;
+    --cardBorder-color: #EEEEEE;
+    
+    --header-text-color: #FFFFFF;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    height: 100vh;
+    background: radial-gradient(ellipse at bottom, var(--basic-color), var(--background-color) 40%);
+    font-family: "Quicksand", sans-serif;
+}
