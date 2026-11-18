@@ -5,7 +5,7 @@ const ThemeContext = createContext();
 
 export function ThemeProvider({ children }) {
 
-    const [theme, setTheme] = useState("darkBlue");
+    const [theme, setTheme] = useState("darkPurple");
 
     useEffect(() => {
         const selectedTheme = themes[theme];

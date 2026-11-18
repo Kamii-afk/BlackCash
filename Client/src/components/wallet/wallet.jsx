@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import styles from "./wallet.module.css"
+import GoIcon from "../../assets/arrow_next.svg?react"
 
 function Wallet() {
     var model = "R$";
@@ -35,7 +36,9 @@ function Wallet() {
                 <h1>{model} {parseFloat(cash).toFixed(2)}</h1>
             </div>
             <div className={styles.interaction}>
-                <button>test</button>
+                <button type="button" aria-label="Add Transaction">
+                    <GoIcon className={styles.next_icon} />
+                </button>
             </div>
         </div>
     )

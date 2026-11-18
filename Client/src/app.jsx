@@ -1,3 +1,4 @@
+import Transactions from "./components/transactions/transactions";
 import "./components/wallet/wallet"
 import Wallet from "./components/wallet/wallet";
 import { ThemeProvider } from "./context/themeContext";
@@ -5,7 +6,8 @@ import { ThemeProvider } from "./context/themeContext";
 function App() {
     return(
         <ThemeProvider>
-            <Wallet />
+            <Wallet></Wallet>
+            <Transactions></Transactions>
         </ThemeProvider>
     )
 

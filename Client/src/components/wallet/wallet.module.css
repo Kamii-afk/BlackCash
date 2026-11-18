@@ -31,16 +31,28 @@
     flex-direction: column;
     justify-content: end;
 
-    margin: 0 0 24px 0;
+    padding: 10px, 30px;
 }
 
 .interaction button {
-    width: 70px;
+    width: 32px;
+    height: 32px;
+    margin: 0 0 20px 0;
+    display: flex;
 
-    border-radius: 5px;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
     border: none;
-    background-color: var(--primary-color);
-    color: var(--text-color);
+
+    background-color: var(--secondary-color);
 
     cursor: pointer;
+}
+
+.next_icon {
+    width: 20px;
+    height: 20px;
+    fill: var(--text-color);
 }

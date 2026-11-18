@@ -7,6 +7,8 @@
     --cardBorder-color: #EEEEEE;
     
     --header-text-color: #FFFFFF;
+
+    --box-shadow-type1: 0px 0px 6px 2px rgb(from var(--cardBorder-color) r g b / 20%);
 }
 
 * {
@@ -17,5 +19,6 @@
 body {
     height: 100vh;
     background: radial-gradient(ellipse at bottom, var(--basic-color), var(--background-color) 40%);
-    font-family: "Quicksand", sans-serif;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    color: var(--text-color);
 }
