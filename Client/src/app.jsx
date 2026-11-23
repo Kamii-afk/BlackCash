@@ -1,13 +1,16 @@
-import Transactions from "./components/transactions/transactions";
-import "./components/wallet/wallet"
-import Wallet from "./components/wallet/wallet";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { ThemeProvider } from "./context/themeContext";
+
+import Dashboard from "./pages/mainDashboard"
 
 function App() {
     return(
         <ThemeProvider>
-            <Wallet></Wallet>
-            <Transactions></Transactions>
+            <BrowserRouter>
+                <Routes>
+                    <Route path="/" element={<Dashboard />} />
+                </Routes>
+            </BrowserRouter>
         </ThemeProvider>
     )
 

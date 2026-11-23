@@ -1,5 +1,7 @@
+using BlackCash.Api.dtos;
 using BlackCash.Core.enums;
 using BlackCash.Core.interfaces;
+using BlackCash.Core.models;
 using BlackCash.Core.services;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -63,7 +65,15 @@ app.MapGet("/api/transactions", (ITransactionService ts) =>
 {
     var transactions = ts.GetAllTransactions();
 
-    return Results.Ok(transactions);
+    var response = transactions.Select(t=> new TransactionResponse(
+        t.Id,
+        t.Description,
+        t.Amount,
+        t.Date,
+        t is TransactionIn ? "In" : "Out"
+    ));
+
+    return Results.Ok(response);
 });
 
 app.Run();

@@ -1,7 +1,6 @@
 .transactions_card {
     width: 300px;
     height: auto;
-    margin: 10px;
     
     border-radius: 10px;
     
@@ -17,6 +16,7 @@
     display: flex;
     padding: 0 20px 15px 20px;
     flex-direction: column;
+    flex-grow: 0;
     gap: 20px;
 }
 
@@ -35,4 +35,60 @@
 .transaction_date {
     margin-left: auto;
     font-size: small;
+}
+
+.transaction_icon {
+    width: 30px;
+    height: 30px;
+    margin: 0 10px 0 0;
+}
+
+.income {
+    color: var(--green-confirm-color);
+}
+
+.expense {
+    color: var(--red-decline-color);
+}
+
+.skeleton_t {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    color: transparent;
+}
+.skeleton_t div {
+    background-color: var(--skeleton-color);
+    border-radius: 6px;
+    animation: pulse 1.5s ease-in-out infinite;
+}
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.4;
+    }
+}
+.skeleton_i {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    margin: 0 10px 0 0;
+}
+/* .skeleton_d {
+
+} */
+.skeleton_d h1 {
+    font-size: small;
+    padding: 0;
+}
+.skeleton_t div,
+.skeleton_t h1,
+.skeleton_t p {
+    background-color: var(--skeleton-color);
+    border-radius: 6px;
+    animation: pulse 1.5s ease-in-out infinite;
 }

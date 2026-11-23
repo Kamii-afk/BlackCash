@@ -1,9 +1,11 @@
 import styles from "./transactions.module.css"
 import TransactionItem from "./transactionItem";
 import { useEffect, useState } from "react";
+import TransactionSkeleton from "./transactionsSkeletons";
 
 function Transactions() {
 
+    const [loading, setLoading] = useState(true);
     const [transactions, setTransaction] = useState([]);
     
     useEffect(() => {
@@ -23,10 +25,30 @@ function Transactions() {
             catch(error) {
                 console.error(error);
             }
+
+            finally {
+                setLoading(false);
+            }
         }
 
         getTransactions();
     }, [])
+    
+    if(loading) {
+        return(
+            <div className={styles.transactions_card}>
+                <h1>Transactions</h1>
+                <div className={styles.transactions_list}>
+                    {Array.from({ length: 5 }).map((_, index) => (
+                        <TransactionSkeleton
+                            key={index}
+                            delay={index * 0.15}
+                        />
+                    ))}
+                </div>
+            </div>
+        )
+    }
     
     return(
         <div className={styles.transactions_card}>
@@ -40,6 +62,7 @@ function Transactions() {
                     transactionName={transaction.description}
                     value={transaction.amount}
                     date={transaction.date}
+                    type={transaction.type}
                     />
                 )))}
             </div>

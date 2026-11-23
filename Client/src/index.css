@@ -7,8 +7,12 @@
     --cardBorder-color: #EEEEEE;
     
     --header-text-color: #FFFFFF;
+    --green-confirm-color: #73976A;
+    --red-decline-color: #D0311E;
 
     --box-shadow-type1: 0px 0px 6px 2px rgb(from var(--cardBorder-color) r g b / 20%);
+
+    --skeleton-color: #25243a;
 }
 
 * {
