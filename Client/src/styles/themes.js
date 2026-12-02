@@ -5,7 +5,8 @@ export const themes = {
         secondary:"#5F9598",
         basic:"#5F9598",
         text:"#FFFFFF",
-        cardBorder:"#EEEEEE"
+        cardBorder:"#EEEEEE",
+        bloomGradient:"95, 149, 151, 0.9"
     },
     darkBlue: {
         background:"#080616",
@@ -13,7 +14,8 @@ export const themes = {
         secondary:"#162E93",
         basic:"#162E93",
         text:"#FFF2F2",
-        cardBorder:"#EEEEEE"
+        cardBorder:"#EEEEEE",
+        bloomGradient:"22, 46, 147, 0.9"
     },
     darkPurple: {
         background:"#000000",
@@ -21,6 +23,7 @@ export const themes = {
         secondary:"#700B97",
         basic:"#8E05C2",
         text:"#FFF2F2",
-        cardBorder:"#EEEEEE"
+        cardBorder:"#EEEEEE",
+        bloomGradient:"112, 11, 151, 0.9"
     }
 }

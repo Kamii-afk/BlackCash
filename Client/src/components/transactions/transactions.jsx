@@ -1,12 +1,14 @@
 import styles from "./transactions.module.css"
 import TransactionItem from "./transactionItem";
 import { useEffect, useState } from "react";
+import { Link, useLocation } from "react-router-dom";
 import TransactionSkeleton from "./transactionsSkeletons";
 
 function Transactions() {
 
     const [loading, setLoading] = useState(true);
     const [transactions, setTransaction] = useState([]);
+    const location = useLocation();
     
     useEffect(() => {
         async function getTransactions() {
@@ -66,6 +68,12 @@ function Transactions() {
                     />
                 )))}
             </div>
+            {location.pathname !== "/transactions" && (
+                <div className={styles.button_nav}>
+                    <Link to="/transactions" className={styles.button}>See all transactions</Link>
+                </div>
+            )
+            }
         </div>
     )
 }

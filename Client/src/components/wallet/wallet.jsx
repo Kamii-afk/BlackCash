@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import styles from "./wallet.module.css"
 import GoIcon from "../../assets/arrow_next.svg?react"
 
-function Wallet() {
+function Wallet({ children }) {
     var model = "R$";
     
     const [cash, setCash] = useState(0); 
@@ -29,8 +29,18 @@ function Wallet() {
             getWallet();
     }, []);
 
+    function handleMouseMove(e) {
+        const rect = e.currentTarget.getBoundingClientRect();
+
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+
+        e.currentTarget.style.setProperty("--mouse-x", `${x}px`);
+        e.currentTarget.style.setProperty("--mouse-y", `${y}px`);
+    }
+
     return(
-        <div className={styles.main_card}>
+        <div className={styles.main_card} onMouseMove={handleMouseMove}>
             <div className={styles.content}>
                 <h3>Current cash</h3>
                 <h1>{model} {parseFloat(cash).toFixed(2)}</h1>

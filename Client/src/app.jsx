@@ -1,7 +1,8 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { ThemeProvider } from "./context/themeContext";
 
-import Dashboard from "./pages/mainDashboard"
+import Dashboard from "./pages/mainDashboard/mainDashboard"
+import AllTransactions from "./pages/transactionsPg/allTransactions"
 
 function App() {
     return(
@@ -9,6 +10,7 @@ function App() {
             <BrowserRouter>
                 <Routes>
                     <Route path="/" element={<Dashboard />} />
+                    <Route path="/transactions" element={<AllTransactions />}></Route>
                 </Routes>
             </BrowserRouter>
         </ThemeProvider>
